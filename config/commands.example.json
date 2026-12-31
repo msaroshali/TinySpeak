@@ -1,0 +1,55 @@
+{
+  "sites": {
+    "github": "https://github.com",
+    "instagram": "https://www.instagram.com",
+    "linkedin": "https://www.linkedin.com",
+    "facebook": "https://www.facebook.com",
+    "youtube": "https://www.youtube.com",
+    "google": "https://www.google.com",
+    "gmail": "https://mail.google.com",
+    "reddit": "https://www.reddit.com",
+    "chatgpt": "https://chatgpt.com",
+    "twitter": "https://x.com",
+    "x": "https://x.com",
+    "whatsapp": "https://web.whatsapp.com",
+    "huggingface": "https://huggingface.co",
+    "hugging face": "https://huggingface.co",
+    "stackoverflow": "https://stackoverflow.com",
+    "stack overflow": "https://stackoverflow.com",
+    "amazon": "https://www.amazon.com",
+    "netflix": "https://www.netflix.com",
+    "spotify": "https://open.spotify.com",
+    "claude": "https://claude.ai",
+    "gemini": "https://gemini.google.com",
+    "notion": "https://www.notion.so"
+  },
+  "apps": {
+    "notepad": "notepad.exe",
+    "calculator": "calc.exe",
+    "paint": "mspaint.exe",
+    "explorer": "explorer.exe",
+    "file explorer": "explorer.exe",
+    "downloads": "explorer.exe shell:Downloads",
+    "task manager": "taskmgr.exe",
+    "command prompt": "cmd.exe",
+    "powershell": "powershell.exe"
+  },
+  "snippets": {
+    "my email": "you@example.com"
+  },
+  "custom_actions": {
+    "play {query}": "https://www.youtube.com/results?search_query={query}"
+  },
+  "open_prefixes": [
+    "open",
+    "launch",
+    "go to"
+  ],
+  "search_engines": {
+    "google": "https://www.google.com/search?q={query}",
+    "youtube": "https://www.youtube.com/results?search_query={query}",
+    "github": "https://github.com/search?q={query}",
+    "reddit": "https://www.reddit.com/search/?q={query}",
+    "wikipedia": "https://en.wikipedia.org/wiki/Special:Search?search={query}"
+  }
+}
