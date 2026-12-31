@@ -222,7 +222,7 @@ fn configure_egui_visuals(ctx: &egui::Context, p: Palette) {
     ctx.set_visuals(v);
 }
 
-pub fn run_settings_gui(root_dir: PathBuf) -> Result<(), String> {
+pub fn run_settings_gui(root_dir: PathBuf, start_on_settings_tab: bool) -> Result<(), String> {
     let native_options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_title("TinyVoice")
@@ -234,7 +234,7 @@ pub fn run_settings_gui(root_dir: PathBuf) -> Result<(), String> {
     eframe::run_native(
         "TinyVoice",
         native_options,
-        Box::new(move |cc| Ok(Box::new(TinyVoiceGui::new(cc, root_dir)))),
+        Box::new(move |cc| Ok(Box::new(TinyVoiceGui::new(cc, root_dir, start_on_settings_tab)))),
     )
     .map_err(|e| format!("GUI error: {e}"))
 }
@@ -301,7 +301,7 @@ struct TinyVoiceGui {
 }
 
 impl TinyVoiceGui {
-    fn new(cc: &eframe::CreationContext<'_>, root_dir: PathBuf) -> Self {
+    fn new(cc: &eframe::CreationContext<'_>, root_dir: PathBuf, start_on_settings_tab: bool) -> Self {
         configure_windows_fonts(&cc.egui_ctx);
         let cfg = load_config(&root_dir);
         let p = palette_for(&cfg.settings.theme);
@@ -318,12 +318,18 @@ impl TinyVoiceGui {
         let max_sec_str = format!("{}", cfg.settings.max_record_seconds);
         let history = load_session_history();
 
+        let status_msg = if start_on_settings_tab {
+            Some(("Welcome! Click Download next to Speech Pack to get started".into(), p.accent, Instant::now()))
+        } else {
+            None
+        };
+
         Self {
             root_dir,
             cfg,
-            tab: Tab::CustomWords,
+            tab: if start_on_settings_tab { Tab::Settings } else { Tab::CustomWords },
             cmd_section: CmdSection::Sites,
-            status_msg: None,
+            status_msg,
             last_theme_dark: None,
 
             word_search: String::new(),

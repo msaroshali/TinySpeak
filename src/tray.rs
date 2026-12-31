@@ -178,6 +178,12 @@ fn spawn_settings_window() {
     }
 }
 
+fn spawn_settings_window_on_packs() {
+    if let Ok(exe) = std::env::current_exe() {
+        let _ = Command::new(exe).args(["--settings", "--tab=settings"]).spawn();
+    }
+}
+
 pub fn run_tray_app(root_dir: PathBuf) {
     let cfg = load_config(&root_dir);
     let mtimes = get_config_mtimes(&root_dir);
@@ -283,6 +289,25 @@ pub fn run_tray_app(root_dir: PathBuf) {
         // Warm-load TinyASR in background so tray appears instantaneously
         let warm_state = Arc::clone(&state);
         thread::spawn(move || {
+            let missing_models = {
+                if let Ok(st) = warm_state.lock() {
+                    !st.engine.model_path.exists() || !st.engine.vad_path.exists()
+                } else {
+                    false
+                }
+            };
+            if missing_models {
+                if let Ok(st) = warm_state.lock() {
+                    append_log_line(
+                        &st.root_dir,
+                        "[INFO] First launch: no TinyASR pack found yet — opening Settings to download one.",
+                    );
+                    st.overlay.show("Welcome! Download a Speech Pack in Settings", 0x15803D, 3500, false);
+                }
+                spawn_settings_window_on_packs();
+                return;
+            }
+
             let t0 = Instant::now();
             let res = {
                 if let Ok(mut st) = warm_state.lock() {
@@ -466,7 +491,10 @@ fn reload_config_locked(st: &mut SharedState, silent: bool) -> bool {
     }
 
     let new_paths = (st.cfg.settings.model_path.clone(), st.cfg.settings.vad_path.clone());
-    let model_changed = new_paths != old_paths;
+    let newly_available = !st.engine.is_loaded()
+        && st.cfg.resolve_path(&new_paths.0).exists()
+        && st.cfg.resolve_path(&new_paths.1).exists();
+    let model_changed = new_paths != old_paths || newly_available;
     if model_changed {
         st.engine.unload();
         st.engine = TinyAsrEngine::new(

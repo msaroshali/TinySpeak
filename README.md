@@ -1,8 +1,9 @@
 # TinyVoice
 
+[![Latest Release](https://img.shields.io/github/v/release/msaroshali/TinyVoice?style=flat-square&color=16a34a&label=Download)](https://github.com/msaroshali/TinyVoice/releases/latest)
 [![Pure Rust](https://img.shields.io/badge/Rust-Pure%20Rust-18181b?style=flat-square&logo=rust&logoColor=white)](https://www.rust-lang.org/)
 [![Platform](https://img.shields.io/badge/Windows-10%20%2F%2011-18181b?style=flat-square&logo=windows&logoColor=white)](#quick-start-windows-10--11)
-[![Binary Size](https://img.shields.io/badge/Single%20Binary-6.67%20MB-18181b?style=flat-square)](#measured-benchmarks-intel-core-i7-4770--4c8t--cpu-only)
+[![Binary Size](https://img.shields.io/badge/Single%20Binary-6.68%20MB-18181b?style=flat-square)](#measured-benchmarks-intel-core-i7-4770--4c8t--cpu-only)
 [![Offline ASR](https://img.shields.io/badge/Engine-TinyASR%20%2B%20Silero%20VAD-16a34a?style=flat-square)](https://github.com/dkaraush/tinyasr)
 [![License: MIT](https://img.shields.io/badge/License-MIT-18181b?style=flat-square)](LICENSE)
 
@@ -12,7 +13,7 @@
   <img src="docs/assets/demo.gif" alt="TinyVoice Feature Tour — Offline TinyASR Voice Commands, 38 Language Packs, Custom Words & Dictation" width="880" />
 </p>
 
-* **Single `6.67 MB` standalone `.exe` (`tinyvoice.exe`)** — zero Python, zero external `.dll`s, zero Node/WebView2, zero GPU required.
+* **Single `6.68 MB` standalone `.exe` (`tinyvoice.exe`)** — zero Python, zero external `.dll`s, zero Node/WebView2, zero GPU required.
 * **In-process TinyASR + Silero VAD:** links Telegram's quantized INT4 Zipformer engine directly into Rust (`vendor/tinyasr`) — **~247 ms** cold load, **50–130 ms** CPU transcription latency (14×–44× real-time on a 4th-gen Intel Core i7-4770).
 * **Ultra-low footprint:** **~60–66 MB RAM** with TinyASR + Silero VAD active (**~10–15 MB** after idle auto-unload), and **0 MB GUI RAM while closed** (pure Win32 tray loop spawns the `egui` Settings window lazily via `tinyvoice.exe --settings`).
 * **38 official TinyASR language packs (75 languages)** downloadable in 1 click directly inside Settings over native Windows WinHTTP, with live progress and instant hot-reload.
@@ -105,7 +106,7 @@ Inspect exactly what TinyASR heard, how Custom Words corrected it, and which act
 
 | Metric | Python + DLL (v1 Prototype) | Pure Rust (Current) |
 | :--- | :---: | :---: |
-| Distributable App Size (excl. models) | ~92 MB (`.venv` + code + DLL) | **6.67 MB single `tinyvoice.exe`** |
+| Distributable App Size (excl. models) | ~92 MB (`.venv` + code + DLL) | **6.68 MB single `tinyvoice.exe`** |
 | Model + VAD (`en-ru-uk.tzf` + `silero_vad.onnx`) | 38.6 MB | **38.6 MB** |
 | Active Tray RAM (TinyASR loaded) | 76.9 MB | **~60–66 MB** *(~10–15 MB idle unloaded)* |
 | Model Cold Load Time | ~276 ms | **247 ms** |
@@ -134,7 +135,14 @@ tinyvoice.exe --settings (Spawned on Tray Click, Exits Cleanly on Close)
 
 ## Quick Start (Windows 10 / 11)
 
-### Option A: Build from Source
+### Option A: Download Prebuilt Release (Fastest — No Build Required)
+1. Download **`TinyVoice-v1.0.0-windows-x64.zip`** (or standalone **`tinyvoice.exe`**) from **[GitHub Releases](https://github.com/msaroshali/TinyVoice/releases/latest)** and extract it into any folder (e.g., `TinyVoice\`).
+2. Double-click **`tinyvoice.exe`**. On first launch, TinyVoice automatically creates starter `config/` files and opens **Settings** directly to the **Speech Pack** picker — click **Download** (~32 MB) to install your preferred TinyASR language pack in one click.
+3. **Hold `Right Alt`** → speak → **release** (press **`Esc`** while speaking to cancel). Click the green mic icon in the system tray anytime to open Settings.
+
+> **Windows SmartScreen note:** Because `tinyvoice.exe` is an unsigned open-source binary, Windows Defender SmartScreen may ask for confirmation on first run — click **More info → Run anyway** (or verify the file against `SHA256SUMS.txt` attached to the release).
+
+### Option B: Build from Source
 Requires Rust (`stable`) on Windows (`x86_64-pc-windows-msvc` or `x86_64-pc-windows-gnu`).
 
 ```powershell
@@ -147,14 +155,7 @@ copy target\release\tinyvoice.exe .
 .\tinyvoice.exe
 ```
 
-* **Hold `Right Alt`** → speak → **release** (press **`Esc`** while speaking to cancel).
-* **Click the green mic icon** in the system tray to open **Settings** and download any of the 38 TinyASR language packs in 1 click.
-
 > **Building without Visual Studio (`x86_64-pc-windows-gnu`):** Install the `stable-x86_64-pc-windows-gnu` toolchain and ensure GNU `as.exe` and `dlltool.exe` (e.g., from `w64devkit`) are on your `PATH` for `raw-dylib` imports — no Visual Studio installation required.
-
-### Option B: Prebuilt Binary (GitHub Releases)
-1. Download `tinyvoice.exe` from **Releases** (when published) into a folder (e.g., `TinyVoice\`).
-2. Double-click **`tinyvoice.exe`** and click the tray icon → **Settings → Speech Pack** to download any TinyASR language pack in one click.
 
 ---
 

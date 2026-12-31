@@ -55,7 +55,8 @@ fn main() {
             Some(h) => h,
             None => return,
         };
-        if let Err(e) = gui::run_settings_gui(root_dir) {
+        let open_settings_tab = args.iter().any(|a| a == "--tab=settings");
+        if let Err(e) = gui::run_settings_gui(root_dir, open_settings_tab) {
             eprintln!("{e}");
         }
         return;

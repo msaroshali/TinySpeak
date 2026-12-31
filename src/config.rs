@@ -160,17 +160,31 @@ pub fn resolve_root_dir() -> PathBuf {
     std::env::current_dir().unwrap_or_else(|_| PathBuf::from("."))
 }
 
+const EMBEDDED_SETTINGS_EXAMPLE: &str = include_str!("../config/settings.example.json");
+const EMBEDDED_COMMANDS_EXAMPLE: &str = include_str!("../config/commands.example.json");
+const EMBEDDED_CUSTOM_WORDS_EXAMPLE: &str = include_str!("../config/custom_words.example.json");
+
 fn ensure_from_example(path: &Path) {
     if path.exists() {
         return;
     }
     if let Some(stem) = path.file_stem().and_then(|s| s.to_str()) {
+        if let Some(parent) = path.parent() {
+            let _ = fs::create_dir_all(parent);
+        }
         let example = path.with_file_name(format!("{stem}.example.json"));
         if example.exists() {
-            if let Some(parent) = path.parent() {
-                let _ = fs::create_dir_all(parent);
-            }
             let _ = fs::copy(&example, path);
+            return;
+        }
+        let embedded = match stem {
+            "settings" => Some(EMBEDDED_SETTINGS_EXAMPLE),
+            "commands" => Some(EMBEDDED_COMMANDS_EXAMPLE),
+            "custom_words" => Some(EMBEDDED_CUSTOM_WORDS_EXAMPLE),
+            _ => None,
+        };
+        if let Some(content) = embedded {
+            let _ = fs::write(path, content);
         }
     }
 }
