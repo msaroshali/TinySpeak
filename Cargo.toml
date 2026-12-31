@@ -1,0 +1,40 @@
+[package]
+name = "tinyvoice"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+description = "Ultra-lightweight, 100% offline Windows voice-command, smart URL, and system-wide dictation app powered by Telegram TinyASR"
+
+[dependencies]
+tinyasr = { path = "vendor/tinyasr" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+regex = "1"
+flate2 = "1"
+cpal = "0.15"
+eframe = { version = "0.31", default-features = false, features = ["default_fonts", "glow"] }
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_Networking_WinHttp",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_HiDpi",
+    "Win32_Graphics_Gdi",
+    "Win32_Graphics_Dwm",
+    "Win32_System_DataExchange",
+    "Win32_Security",
+    "Win32_System_Memory",
+    "Win32_System_Threading",
+    "Win32_System_Registry",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_ProcessStatus",
+] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+panic = "abort"

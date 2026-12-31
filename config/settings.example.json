@@ -5,7 +5,6 @@
   "input_device": "",
   "model_path": "models/en-ru-uk.tzf",
   "vad_path": "models/silero_vad.onnx",
-  "dll_path": "bin/tinyasr.dll",
   "threads": 4,
   "beam": 4,
   "hotkey": "alt_r",
