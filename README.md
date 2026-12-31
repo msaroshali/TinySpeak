@@ -1,16 +1,22 @@
-# TinySpeak
-
-[![Latest Release](https://img.shields.io/github/v/release/msaroshali/TinySpeak?style=flat-square&color=16a34a&label=Download)](https://github.com/msaroshali/TinySpeak/releases/latest)
-[![Pure Rust](https://img.shields.io/badge/Rust-Pure%20Rust-18181b?style=flat-square&logo=rust&logoColor=white)](https://www.rust-lang.org/)
-[![Platform](https://img.shields.io/badge/Windows-10%20%2F%2011-18181b?style=flat-square&logo=windows&logoColor=white)](#quick-start-windows-10--11)
-[![Binary Size](https://img.shields.io/badge/Single%20Binary-6.68%20MB-18181b?style=flat-square)](#measured-benchmarks-intel-core-i7-4770--4c8t--cpu-only)
-[![Offline ASR](https://img.shields.io/badge/Engine-TinyASR%20%2B%20Silero%20VAD-16a34a?style=flat-square)](https://github.com/dkaraush/tinyasr)
-[![License: MIT](https://img.shields.io/badge/License-MIT-18181b?style=flat-square)](LICENSE)
-
-**A working, 100% offline Windows desktop implementation of Telegram's [TinyASR](https://github.com/dkaraush/tinyasr) — written in pure Rust for instant voice commands, smart URL/path formatting, and system-wide push-to-talk dictation.**
+<p align="center">
+  <img src="docs/assets/banner.png" alt="TinySpeak — 100% Offline Windows Voice Commands & Dictation Powered by Telegram TinyASR" width="100%" />
+</p>
 
 <p align="center">
-  <img src="docs/assets/demo.gif" alt="TinySpeak Feature Tour — Offline TinyASR Voice Commands, 38 Language Packs, Custom Words & Dictation" />
+  <a href="https://github.com/msaroshali/TinySpeak/releases/latest"><img src="https://img.shields.io/github/v/release/msaroshali/TinySpeak?style=flat-square&color=16a34a&label=Download" alt="Latest Release" /></a>
+  <a href="https://www.rust-lang.org/"><img src="https://img.shields.io/badge/Rust-Pure%20Rust-18181b?style=flat-square&logo=rust&logoColor=white" alt="Pure Rust" /></a>
+  <a href="#quick-start-windows-10--11"><img src="https://img.shields.io/badge/Windows-10%20%2F%2011-18181b?style=flat-square&logo=windows&logoColor=white" alt="Windows 10/11" /></a>
+  <a href="#measured-benchmarks-intel-core-i7-4770--4c8t--cpu-only"><img src="https://img.shields.io/badge/Single%20Binary-6.68%20MB-18181b?style=flat-square" alt="6.68 MB Single Binary" /></a>
+  <a href="https://github.com/dkaraush/tinyasr"><img src="https://img.shields.io/badge/Engine-TinyASR%20%2B%20Silero%20VAD-16a34a?style=flat-square" alt="TinyASR + Silero VAD" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-18181b?style=flat-square" alt="MIT License" /></a>
+</p>
+
+<p align="center">
+  <b>A working, 100% offline Windows desktop implementation of Telegram's <a href="https://github.com/dkaraush/tinyasr">TinyASR</a></b> — written in pure Rust for instant voice commands, smart URL/path formatting, and system-wide push-to-talk dictation.
+</p>
+
+<p align="center">
+  <img src="docs/assets/demo.gif" alt="TinySpeak Live Demo — Real-Time Offline Voice Commands, Google Search, Custom YouTube Actions, Dictation & 38 TinyASR Language Packs" width="900" />
 </p>
 
 * **Single `6.68 MB` standalone `.exe` (`tinyspeak.exe`)** — zero Python, zero external `.dll`s, zero Node/WebView2, zero GPU required.
