@@ -550,7 +550,7 @@ fn winhttp_download_file(
     cancel: &Arc<AtomicBool>,
 ) -> Result<(), String> {
     unsafe {
-        let ua = to_wide("TinyVoice/1.0");
+        let ua = to_wide("TinySpeak/1.0");
         let h_session = WinHttpOpen(
             ua.as_ptr(),
             WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY,

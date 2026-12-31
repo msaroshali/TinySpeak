@@ -51,7 +51,7 @@ fn main() {
     let root_dir = config::resolve_root_dir();
 
     if args.iter().any(|a| a == "--settings") {
-        let _guard = match acquire_single_instance("Local\\TinyVoiceSettingsMutex") {
+        let _guard = match acquire_single_instance("Local\\TinySpeakSettingsMutex") {
             Some(h) => h,
             None => return,
         };
@@ -67,14 +67,14 @@ fn main() {
         return;
     }
 
-    let _guard = match acquire_single_instance("Local\\TinyVoiceRustTrayMutex") {
+    let _guard = match acquire_single_instance("Local\\TinySpeakRustTrayMutex") {
         Some(h) => h,
         None => return,
     };
     tray::run_tray_app(root_dir);
 }
 
-/// Optional CLI benchmark mode (`tinyvoice.exe --bench`) to measure exact RAM and TinyASR load speed.
+/// Optional CLI benchmark mode (`tinyspeak.exe --bench`) to measure exact RAM and TinyASR load speed.
 fn run_bench(root_dir: &std::path::Path) {
     use windows_sys::Win32::System::ProcessStatus::{GetProcessMemoryInfo, PROCESS_MEMORY_COUNTERS};
     use windows_sys::Win32::System::Threading::GetCurrentProcess;
@@ -104,7 +104,7 @@ fn run_bench(root_dir: &std::path::Path) {
     eng.unload();
     let unloaded = rss_mb();
     println!(
-        "Rust TinyVoice RAM: base={before:.1} MB | loaded={after:.1} MB (+{:.1} MB) | unloaded={unloaded:.1} MB | load_time={load_ms} ms",
+        "Rust TinySpeak RAM: base={before:.1} MB | loaded={after:.1} MB (+{:.1} MB) | unloaded={unloaded:.1} MB | load_time={load_ms} ms",
         after - before
     );
 }

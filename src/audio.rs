@@ -83,7 +83,7 @@ impl AudioRecorder {
         let lvl_t = Arc::clone(&level_bits);
 
         thread::Builder::new()
-            .name("TinyVoiceAudio".into())
+            .name("TinySpeakAudio".into())
             .spawn(move || {
                 let mut stream: Option<Stream> = None;
                 let samples: Arc<Mutex<Vec<f32>>> = Arc::new(Mutex::new(Vec::new()));

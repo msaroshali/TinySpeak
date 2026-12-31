@@ -13,7 +13,7 @@ fn to_wide(s: &str) -> Vec<u16> {
 }
 
 const RUN_SUBKEY: &str = r"Software\Microsoft\Windows\CurrentVersion\Run";
-const VALUE_NAME: &str = "TinyVoice";
+const VALUE_NAME: &str = "TinySpeak";
 
 pub fn is_startup_enabled() -> bool {
     unsafe {

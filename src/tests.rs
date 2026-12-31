@@ -1,4 +1,4 @@
-//! Unit & live TinyASR integration tests for Pure Rust TinyVoice.
+//! Unit & live TinyASR integration tests for Pure Rust TinySpeak.
 
 use crate::asr::TinyAsrEngine;
 use crate::audio::list_input_devices;
@@ -33,7 +33,7 @@ fn sample_configs() -> (Settings, CommandsConfig, CustomWordsConfig) {
         "play {query}".into(),
         "https://www.youtube.com/results?search_query={query}".into(),
     );
-    custom_actions.insert("my repo".into(), "https://github.com/alexdev/tinyvoice".into());
+    custom_actions.insert("my repo".into(), "https://github.com/alexdev/tinyspeak".into());
 
     let mut search_engines = BTreeMap::new();
     search_engines.insert("google".into(), "https://www.google.com/search?q={query}".into());
@@ -112,7 +112,7 @@ fn test_full_pipeline_25_cases() {
             RouteKind::OpenUrl,
             "https://www.youtube.com/results?search_query=rain+sounds",
         ),
-        ("My repo.", RouteKind::OpenUrl, "https://github.com/alexdev/tinyvoice"),
+        ("My repo.", RouteKind::OpenUrl, "https://github.com/alexdev/tinyspeak"),
         ("my email", RouteKind::TypeText, "alex@example.com"),
         (
             "Please open GitHub and review the pull request.",
@@ -179,7 +179,7 @@ fn test_live_inprocess_tinyasr() {
     let mut engine = TinyAsrEngine::new(model, vad, "en".into(), 4, 4);
     engine.load().expect("load_file failed");
 
-    let wav_path = std::env::temp_dir().join("tinyvoice_rust_test.wav");
+    let wav_path = std::env::temp_dir().join("tinyspeak_rust_test.wav");
     let ps = format!(
         "Add-Type -AssemblyName System.Speech; \
          $s = New-Object System.Speech.Synthesis.SpeechSynthesizer; \
@@ -245,7 +245,7 @@ fn test_live_winhttp_download_vad() {
     use std::sync::atomic::AtomicBool;
     use std::sync::{Arc, Mutex};
 
-    let tmp_out = std::env::temp_dir().join("tinyvoice_winhttp_test_vad.onnx");
+    let tmp_out = std::env::temp_dir().join("tinyspeak_winhttp_test_vad.onnx");
     let _ = std::fs::remove_file(&tmp_out);
     let state = Arc::new(Mutex::new(DownloadPhase::Idle));
     let cancel = Arc::new(AtomicBool::new(false));

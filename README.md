@@ -1,6 +1,6 @@
-# TinyVoice
+# TinySpeak
 
-[![Latest Release](https://img.shields.io/github/v/release/msaroshali/TinyVoice?style=flat-square&color=16a34a&label=Download)](https://github.com/msaroshali/TinyVoice/releases/latest)
+[![Latest Release](https://img.shields.io/github/v/release/msaroshali/TinySpeak?style=flat-square&color=16a34a&label=Download)](https://github.com/msaroshali/TinySpeak/releases/latest)
 [![Pure Rust](https://img.shields.io/badge/Rust-Pure%20Rust-18181b?style=flat-square&logo=rust&logoColor=white)](https://www.rust-lang.org/)
 [![Platform](https://img.shields.io/badge/Windows-10%20%2F%2011-18181b?style=flat-square&logo=windows&logoColor=white)](#quick-start-windows-10--11)
 [![Binary Size](https://img.shields.io/badge/Single%20Binary-6.68%20MB-18181b?style=flat-square)](#measured-benchmarks-intel-core-i7-4770--4c8t--cpu-only)
@@ -10,12 +10,12 @@
 **A working, 100% offline Windows desktop implementation of Telegram's [TinyASR](https://github.com/dkaraush/tinyasr) — written in pure Rust for instant voice commands, smart URL/path formatting, and system-wide push-to-talk dictation.**
 
 <p align="center">
-  <img src="docs/assets/demo.gif" alt="TinyVoice Feature Tour — Offline TinyASR Voice Commands, 38 Language Packs, Custom Words & Dictation" width="880" />
+  <img src="docs/assets/demo.gif" alt="TinySpeak Feature Tour — Offline TinyASR Voice Commands, 38 Language Packs, Custom Words & Dictation" />
 </p>
 
-* **Single `6.68 MB` standalone `.exe` (`tinyvoice.exe`)** — zero Python, zero external `.dll`s, zero Node/WebView2, zero GPU required.
+* **Single `6.68 MB` standalone `.exe` (`tinyspeak.exe`)** — zero Python, zero external `.dll`s, zero Node/WebView2, zero GPU required.
 * **In-process TinyASR + Silero VAD:** links Telegram's quantized INT4 Zipformer engine directly into Rust (`vendor/tinyasr`) — **~247 ms** cold load, **50–130 ms** CPU transcription latency (14×–44× real-time on a 4th-gen Intel Core i7-4770).
-* **Ultra-low footprint:** **~60–66 MB RAM** with TinyASR + Silero VAD active (**~10–15 MB** after idle auto-unload), and **0 MB GUI RAM while closed** (pure Win32 tray loop spawns the `egui` Settings window lazily via `tinyvoice.exe --settings`).
+* **Ultra-low footprint:** **~60–66 MB RAM** with TinyASR + Silero VAD active (**~10–15 MB** after idle auto-unload), and **0 MB GUI RAM while closed** (pure Win32 tray loop spawns the `egui` Settings window lazily via `tinyspeak.exe --settings`).
 * **38 official TinyASR language packs (75 languages)** downloadable in 1 click directly inside Settings over native Windows WinHTTP, with live progress and instant hot-reload.
 
 ---
@@ -28,11 +28,11 @@ Switch between all 38 official TinyASR INT4 packs (`en-ru-uk`, `en-es-it-pt`, `h
 <table>
   <tr>
     <td width="50%">
-      <img src="docs/assets/settings-dark.png" alt="TinyVoice Settings — OLED Monochrome Dark Mode" />
+      <img src="docs/assets/settings-dark.png" alt="TinySpeak Settings — OLED Monochrome Dark Mode" />
       <p align="center"><sub><b>Settings (OLED Monochrome Dark)</b> — Custom Hotkey Recorder (keys, combos, Mouse4/Mouse5), Mic picker + live Test bar, behavior toggles & instant auto-save.</sub></p>
     </td>
     <td width="50%">
-      <img src="docs/assets/speech-packs-dark.png" alt="TinyVoice 38 Official TinyASR Speech Packs Dropdown" />
+      <img src="docs/assets/speech-packs-dark.png" alt="TinySpeak 38 Official TinyASR Speech Packs Dropdown" />
       <p align="center"><sub><b>38 Official TinyASR Language Packs</b> — 1-click offline pack manager covering 75 languages directly from Hugging Face (<code>TelegramMessenger/TinyASR</code>).</sub></p>
     </td>
   </tr>
@@ -44,11 +44,11 @@ Feed custom names, usernames, and domain terms directly into `tinyasr::Transcrip
 <table>
   <tr>
     <td width="50%">
-      <img src="docs/assets/custom-words-dark.png" alt="TinyVoice Custom Words & Auto-Replacements" />
+      <img src="docs/assets/custom-words-dark.png" alt="TinySpeak Custom Words & Auto-Replacements" />
       <p align="center"><sub><b>Custom Words &amp; Auto-Replacements</b> — Native TinyASR decoder context biasing slider, fuzzy phonetic matcher, and inline-editable exact replacements.</sub></p>
     </td>
     <td width="50%">
-      <img src="docs/assets/commands-dark.png" alt="TinyVoice Commands, Sites & Custom {query} Actions" />
+      <img src="docs/assets/commands-dark.png" alt="TinySpeak Commands, Sites & Custom {query} Actions" />
       <p align="center"><sub><b>Commands, Sites &amp; Custom <code>{query}</code> Actions</b> — Bind exact phrases or wildcard patterns (like <code>play {query}</code> or <code>docs {query}</code>) to any URL or Windows app.</sub></p>
     </td>
   </tr>
@@ -60,11 +60,11 @@ Inspect exactly what TinyASR heard, how Custom Words corrected it, and which act
 <table>
   <tr>
     <td width="50%">
-      <img src="docs/assets/recent-log-dark.png" alt="TinyVoice Recent Voice History & 1-Click Fixes" />
+      <img src="docs/assets/recent-log-dark.png" alt="TinySpeak Recent Voice History & 1-Click Fixes" />
       <p align="center"><sub><b>Recent Voice History</b> — Shows smart URL/<code>/slash</code> normalization, natural search routing, prose guard, and 1-click correction shortcuts.</sub></p>
     </td>
     <td width="50%">
-      <img src="docs/assets/settings-light.png" alt="TinyVoice Crisp Light Theme" />
+      <img src="docs/assets/settings-light.png" alt="TinySpeak Crisp Light Theme" />
       <p align="center"><sub><b>Crisp Light Mode</b> — Native Windows Segoe UI typography, custom painted vector indicators, and system theme auto-detection.</sub></p>
     </td>
   </tr>
@@ -87,7 +87,7 @@ Inspect exactly what TinyASR heard, how Custom Words corrected it, and which act
 
 ## Voice Examples
 
-| You Say | TinyVoice Does |
+| You Say | TinySpeak Does |
 | :--- | :--- |
 | *"open github"* / *"go to instagram"* | Opens the site in a new browser tab |
 | *"search youtube for rust"* | Opens YouTube search for `rust` |
@@ -106,7 +106,7 @@ Inspect exactly what TinyASR heard, how Custom Words corrected it, and which act
 
 | Metric | Python + DLL (v1 Prototype) | Pure Rust (Current) |
 | :--- | :---: | :---: |
-| Distributable App Size (excl. models) | ~92 MB (`.venv` + code + DLL) | **6.68 MB single `tinyvoice.exe`** |
+| Distributable App Size (excl. models) | ~92 MB (`.venv` + code + DLL) | **6.68 MB single `tinyspeak.exe`** |
 | Model + VAD (`en-ru-uk.tzf` + `silero_vad.onnx`) | 38.6 MB | **38.6 MB** |
 | Active Tray RAM (TinyASR loaded) | 76.9 MB | **~60–66 MB** *(~10–15 MB idle unloaded)* |
 | Model Cold Load Time | ~276 ms | **247 ms** |
@@ -118,7 +118,7 @@ Inspect exactly what TinyASR heard, how Custom Words corrected it, and which act
 ## Architecture
 
 ```text
-tinyvoice.exe (Tray Mode — Pure Win32 Loop, 0 GPU/GUI Overhead)
+tinyspeak.exe (Tray Mode — Pure Win32 Loop, 0 GPU/GUI Overhead)
   ├── WH_KEYBOARD_LL / WH_MOUSE_LL global hotkey hooks (+ Esc cancel)
   ├── cpal dedicated WASAPI audio thread (device picker + live RMS meter)
   ├── tinyasr crate linked in-process (INT4 Zipformer + Silero VAD + native context biasing)
@@ -127,7 +127,7 @@ tinyvoice.exe (Tray Mode — Pure Win32 Loop, 0 GPU/GUI Overhead)
   ├── Win32 SendInput / Clipboard paste (+ smart leading space) & ShellExecuteW
   └── Win32 Rounded Layered Pill Overlay (live pulsing mic dot, WS_EX_NOACTIVATE)
 
-tinyvoice.exe --settings (Spawned on Tray Click, Exits Cleanly on Close)
+tinyspeak.exe --settings (Spawned on Tray Click, Exits Cleanly on Close)
   └── eframe / egui Native Settings GUI (OLED Monochrome Dark / Light / System · WinHTTP Pack Downloader · Auto-Save)
 ```
 
@@ -136,23 +136,23 @@ tinyvoice.exe --settings (Spawned on Tray Click, Exits Cleanly on Close)
 ## Quick Start (Windows 10 / 11)
 
 ### Option A: Download Prebuilt Release (Fastest — No Build Required)
-1. Download **`TinyVoice-v1.0.0-windows-x64.zip`** (or standalone **`tinyvoice.exe`**) from **[GitHub Releases](https://github.com/msaroshali/TinyVoice/releases/latest)** and extract it into any folder (e.g., `TinyVoice\`).
-2. Double-click **`tinyvoice.exe`**. On first launch, TinyVoice automatically creates starter `config/` files and opens **Settings** directly to the **Speech Pack** picker — click **Download** (~32 MB) to install your preferred TinyASR language pack in one click.
+1. Download **`TinySpeak-v1.0.0-windows-x64.zip`** (or standalone **`tinyspeak.exe`**) from **[GitHub Releases](https://github.com/msaroshali/TinySpeak/releases/latest)** and extract it into any folder (e.g., `TinySpeak\`).
+2. Double-click **`tinyspeak.exe`**. On first launch, TinySpeak automatically creates starter `config/` files and opens **Settings** directly to the **Speech Pack** picker — click **Download** (~32 MB) to install your preferred TinyASR language pack in one click.
 3. **Hold `Right Alt`** → speak → **release** (press **`Esc`** while speaking to cancel). Click the green mic icon in the system tray anytime to open Settings.
 
-> **Windows SmartScreen note:** Because `tinyvoice.exe` is an unsigned open-source binary, Windows Defender SmartScreen may ask for confirmation on first run — click **More info → Run anyway** (or verify the file against `SHA256SUMS.txt` attached to the release).
+> **Windows SmartScreen note:** Because `tinyspeak.exe` is an unsigned open-source binary, Windows Defender SmartScreen may ask for confirmation on first run — click **More info → Run anyway**, or verify the file against `SHA256SUMS.txt` attached to the release.
 
 ### Option B: Build from Source
 Requires Rust (`stable`) on Windows (`x86_64-pc-windows-msvc` or `x86_64-pc-windows-gnu`).
 
 ```powershell
-git clone https://github.com/msaroshali/TinyVoice.git
-cd TinyVoice
+git clone https://github.com/msaroshali/TinySpeak.git
+cd TinySpeak
 powershell -ExecutionPolicy Bypass -File scripts\download_models.ps1
 cargo test --release
 cargo build --release
-copy target\release\tinyvoice.exe .
-.\tinyvoice.exe
+copy target\release\tinyspeak.exe .
+.\tinyspeak.exe
 ```
 
 > **Building without Visual Studio (`x86_64-pc-windows-gnu`):** Install the `stable-x86_64-pc-windows-gnu` toolchain and ensure GNU `as.exe` and `dlltool.exe` (e.g., from `w64devkit`) are on your `PATH` for `raw-dylib` imports — no Visual Studio installation required.
@@ -163,21 +163,21 @@ copy target\release\tinyvoice.exe .
 
 | Command | Behavior |
 | :--- | :--- |
-| `tinyvoice.exe` | Starts the background system-tray app (single-instance guarded) |
-| `tinyvoice.exe --settings` | Opens the standalone Settings GUI directly |
-| `tinyvoice.exe --bench` | Measures local TinyASR cold-load time and working-set RAM usage |
+| `tinyspeak.exe` | Starts the background system-tray app (single-instance guarded) |
+| `tinyspeak.exe --settings` | Opens the standalone Settings GUI directly |
+| `tinyspeak.exe --bench` | Measures local TinyASR cold-load time and working-set RAM usage |
 
 ---
 
 ## Configuration & Privacy
 
 * **100% offline speech & commands:** Audio never leaves your PC; zero telemetry or cloud API calls (network is only used when you explicitly download a TinyASR pack from Hugging Face).
-* **Privacy-first logging:** Transcripts stay in session RAM only by default (`log_transcripts_to_disk: false`), and `tinyvoice.log` automatically rotates at 512 KB.
-* **Hot-reloaded JSON configs:** On first launch, templates in `config/*.example.json` are copied to `config/settings.json`, `config/commands.json`, and `config/custom_words.json` (all gitignored so personal words and shortcuts stay private). Edits made in the GUI or JSON apply live within 2 seconds without restarting.
+* **Privacy-first logging:** Transcripts stay in session RAM only by default (`log_transcripts_to_disk: false`), and `tinyspeak.log` automatically rotates at 512 KB.
+* **Hot-reloaded JSON configs:** On first launch, templates in `config/*.example.json` (also embedded inside `tinyspeak.exe`) are copied to `config/settings.json`, `config/commands.json`, and `config/custom_words.json` (all gitignored so personal words and shortcuts stay private). Edits made in the GUI or JSON apply live within 2 seconds without restarting.
 
 ---
 
 ## Credits & License
 
 * Speech recognition powered in-process by Telegram's **[TinyASR](https://github.com/dkaraush/tinyasr)** ([Hugging Face Models](https://huggingface.co/TelegramMessenger/TinyASR), Apache-2.0) and **Silero VAD**.
-* TinyVoice is released under the **MIT License** — see [`LICENSE`](LICENSE).
+* TinySpeak is released under the **MIT License** — see [`LICENSE`](LICENSE).

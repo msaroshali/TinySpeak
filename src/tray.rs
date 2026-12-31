@@ -239,7 +239,7 @@ pub fn run_tray_app(root_dir: PathBuf) {
 
     unsafe {
         let hinst: HINSTANCE = GetModuleHandleW(std::ptr::null());
-        let cls_name = to_wide("TinyVoiceTrayHiddenWnd");
+        let cls_name = to_wide("TinySpeakTrayHiddenWnd");
         let wc = WNDCLASSW {
             style: 0,
             lpfnWndProc: Some(tray_wnd_proc),
@@ -257,7 +257,7 @@ pub fn run_tray_app(root_dir: PathBuf) {
         let hwnd = CreateWindowExW(
             0,
             cls_name.as_ptr(),
-            to_wide("TinyVoice").as_ptr(),
+            to_wide("TinySpeak").as_ptr(),
             0,
             0,
             0,
@@ -277,7 +277,7 @@ pub fn run_tray_app(root_dir: PathBuf) {
         }
 
         // Add system tray icon
-        add_tray_icon(hwnd, icons[STATE_UNLOADED] as HICON, "TinyVoice - Loading...");
+        add_tray_icon(hwnd, icons[STATE_UNLOADED] as HICON, "TinySpeak - Loading...");
 
         // Install low-level keyboard hook (and mouse hook only if mouse hotkey is active)
         let kb_hook: HHOOK = SetWindowsHookExW(WH_KEYBOARD_LL, Some(kb_hook_proc), hinst, 0);
@@ -329,7 +329,7 @@ pub fn run_tray_app(root_dir: PathBuf) {
                                 st.cfg.settings.hotkey
                             ),
                         );
-                        st.overlay.show(&format!("TinyVoice Ready ({hk})"), 0x15803D, 2000, false);
+                        st.overlay.show(&format!("TinySpeak Ready ({hk})"), 0x15803D, 2000, false);
                         PostMessageW(st.hwnd as HWND, WM_TRAY_STATE, STATE_READY, 0);
                     }
                     Err(err) => {
@@ -898,10 +898,10 @@ unsafe extern "system" fn tray_wnd_proc(
                 if let Ok(st) = app.lock() {
                     let idx = wparam.min(3);
                     let tip = match idx {
-                        STATE_READY => format!("TinyVoice - Ready ({})", format_hotkey(&st.cfg.settings.hotkey)),
-                        STATE_LISTENING => "TinyVoice - Listening (Esc to cancel)".into(),
-                        STATE_THINKING => "TinyVoice - Transcribing...".into(),
-                        _ => "TinyVoice - Idle (RAM freed)".into(),
+                        STATE_READY => format!("TinySpeak - Ready ({})", format_hotkey(&st.cfg.settings.hotkey)),
+                        STATE_LISTENING => "TinySpeak - Listening (Esc to cancel)".into(),
+                        STATE_THINKING => "TinySpeak - Transcribing...".into(),
+                        _ => "TinySpeak - Idle (RAM freed)".into(),
                     };
                     update_tray_icon(hwnd, st.icons[idx] as HICON, &tip);
                 }
@@ -980,7 +980,7 @@ unsafe extern "system" fn tray_wnd_proc(
                     }
                     CMD_OPEN_LOG => {
                         if let Ok(st) = app.lock() {
-                            open_path(&st.root_dir.join("tinyvoice.log"));
+                            open_path(&st.root_dir.join("tinyspeak.log"));
                         }
                     }
                     CMD_QUIT => {

@@ -139,14 +139,14 @@ pub struct HistoryEntry {
     pub action: String,
 }
 
-/// Resolve TinyVoice root directory (next to executable, or parent if running from target/release or target/debug).
+/// Resolve TinySpeak root directory (next to executable, or parent if running from target/release or target/debug).
 pub fn resolve_root_dir() -> PathBuf {
     if let Ok(exe) = std::env::current_exe() {
         if let Some(dir) = exe.parent() {
             if dir.join("config").exists() || dir.join("models").exists() {
                 return dir.to_path_buf();
             }
-            // Running via `cargo run` / `target/release/tinyvoice.exe`
+            // Running via `cargo run` / `target/release/tinyspeak.exe`
             if let Some(p1) = dir.parent() {
                 if let Some(p2) = p1.parent() {
                     if p2.join("config").exists() || p2.join("models").exists() {
@@ -252,7 +252,7 @@ pub fn get_config_mtimes(root_dir: &Path) -> (u64, u64, u64) {
 /// Runtime session history file shared between tray process and `--settings` GUI process.
 /// Cleaned up on exit and on Clear Logs so privacy is preserved when `log_transcripts_to_disk` is off.
 pub fn session_history_path() -> PathBuf {
-    std::env::temp_dir().join("tinyvoice_session_history.json")
+    std::env::temp_dir().join("tinyspeak_session_history.json")
 }
 
 pub fn load_session_history() -> Vec<HistoryEntry> {
@@ -272,19 +272,19 @@ pub fn save_session_history(entries: &[HistoryEntry]) {
 
 pub fn clear_all_logs(root_dir: &Path) {
     let _ = fs::remove_file(session_history_path());
-    let log_path = root_dir.join("tinyvoice.log");
+    let log_path = root_dir.join("tinyspeak.log");
     let _ = fs::write(&log_path, "");
-    let _ = fs::remove_file(root_dir.join("tinyvoice.log.1"));
+    let _ = fs::remove_file(root_dir.join("tinyspeak.log.1"));
 }
 
 /// Capped rotating log writer (max 512 KB, 1 backup) matching Python RotatingFileHandler.
 pub fn append_log_line(root_dir: &Path, line: &str) {
     use std::io::Write;
-    let log_path = root_dir.join("tinyvoice.log");
+    let log_path = root_dir.join("tinyspeak.log");
     const MAX_BYTES: u64 = 512 * 1024;
     if let Ok(meta) = fs::metadata(&log_path) {
         if meta.len() >= MAX_BYTES {
-            let backup = root_dir.join("tinyvoice.log.1");
+            let backup = root_dir.join("tinyspeak.log.1");
             let _ = fs::remove_file(&backup);
             let _ = fs::rename(&log_path, &backup);
         }

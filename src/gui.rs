@@ -1,4 +1,4 @@
-//! Modern GPU-accelerated `eframe`/`egui` Settings GUI launched via `tinyvoice.exe --settings`.
+//! Modern GPU-accelerated `eframe`/`egui` Settings GUI launched via `tinyspeak.exe --settings`.
 //! Uses native Windows Segoe UI font, crisp vector icons (zero missing-glyph boxes),
 //! responsive full-width tables, and exits cleanly on close so idle tray RAM stays minimal.
 
@@ -130,7 +130,7 @@ fn configure_windows_fonts(ctx: &egui::Context) {
     }
 }
 
-/// Generate a crisp 32x32 RGBA window icon matching the circular green TinyVoice mic tray icon.
+/// Generate a crisp 32x32 RGBA window icon matching the circular green TinySpeak mic tray icon.
 fn make_window_icon() -> egui::IconData {
     const SIZE: u32 = 32;
     let mut rgba = vec![0u8; (SIZE * SIZE * 4) as usize];
@@ -225,21 +225,21 @@ fn configure_egui_visuals(ctx: &egui::Context, p: Palette) {
 pub fn run_settings_gui(root_dir: PathBuf, start_on_settings_tab: bool) -> Result<(), String> {
     let native_options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
-            .with_title("TinyVoice")
+            .with_title("TinySpeak")
             .with_icon(std::sync::Arc::new(make_window_icon()))
             .with_inner_size([960.0, 650.0])
             .with_min_inner_size([840.0, 560.0]),
         ..Default::default()
     };
     eframe::run_native(
-        "TinyVoice",
+        "TinySpeak",
         native_options,
-        Box::new(move |cc| Ok(Box::new(TinyVoiceGui::new(cc, root_dir, start_on_settings_tab)))),
+        Box::new(move |cc| Ok(Box::new(TinySpeakGui::new(cc, root_dir, start_on_settings_tab)))),
     )
     .map_err(|e| format!("GUI error: {e}"))
 }
 
-struct TinyVoiceGui {
+struct TinySpeakGui {
     root_dir: PathBuf,
     cfg: AppConfig,
     tab: Tab,
@@ -300,7 +300,7 @@ struct TinyVoiceGui {
     show_clear_confirm: bool,
 }
 
-impl TinyVoiceGui {
+impl TinySpeakGui {
     fn new(cc: &eframe::CreationContext<'_>, root_dir: PathBuf, start_on_settings_tab: bool) -> Self {
         configure_windows_fonts(&cc.egui_ctx);
         let cfg = load_config(&root_dir);
@@ -535,7 +535,7 @@ impl TinyVoiceGui {
     }
 }
 
-impl eframe::App for TinyVoiceGui {
+impl eframe::App for TinySpeakGui {
     fn on_exit(&mut self, _gl: Option<&eframe::glow::Context>) {
         if self.settings_dirty_at.is_some() {
             let p = palette_for(&self.cfg.settings.theme);
@@ -605,7 +605,7 @@ impl eframe::App for TinyVoiceGui {
             .show(ctx, |ui| {
                 // Header: Brand + Flash status + Segmented Theme Pill
                 ui.horizontal(|ui| {
-                    ui.label(RichText::new("TinyVoice").size(20.0).strong().color(p.fg));
+                    ui.label(RichText::new("TinySpeak").size(20.0).strong().color(p.fg));
                     if let Some((msg, col, _)) = &self.status_msg {
                         ui.label(RichText::new(format!("  |  {msg}")).size(12.0).color(*col));
                     } else {
@@ -703,7 +703,7 @@ impl eframe::App for TinyVoiceGui {
                 )
                 .show(ctx, |ui| {
                     ui.label(
-                        RichText::new("Clear all recent voice history and reset tinyvoice.log on disk?")
+                        RichText::new("Clear all recent voice history and reset tinyspeak.log on disk?")
                             .color(p.fg)
                             .size(13.5),
                     );
@@ -728,7 +728,7 @@ impl eframe::App for TinyVoiceGui {
 }
 
 // ------------------------------------------------------------------ Tab Implementations
-impl TinyVoiceGui {
+impl TinySpeakGui {
     fn ui_custom_words(&mut self, ui: &mut egui::Ui, p: Palette) {
         let total_w = ui.available_width();
         let avail_h = ui.available_height();
@@ -1624,7 +1624,7 @@ impl TinyVoiceGui {
                                 info_badge(
                                     ui,
                                     p,
-                                    "Select which Windows microphone TinyVoice records from. Changes save immediately; click 'Test' to check live volume.",
+                                    "Select which Windows microphone TinySpeak records from. Changes save immediately; click 'Test' to check live volume.",
                                 );
                                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                                     let testing = self.mic_test.is_running();
@@ -1707,7 +1707,7 @@ impl TinyVoiceGui {
                                 ui,
                                 w,
                                 "Launch on Windows startup",
-                                "Automatically starts TinyVoice quietly in your system tray when you sign in to Windows.",
+                                "Automatically starts TinySpeak quietly in your system tray when you sign in to Windows.",
                                 &mut self.startup_enabled,
                                 p,
                             ) {
@@ -1727,7 +1727,7 @@ impl TinyVoiceGui {
                                 ui,
                                 w,
                                 "Save transcripts to disk log",
-                                "When OFF (recommended), spoken words are never written to tinyvoice.log - Recent Log stays in session RAM only.",
+                                "When OFF (recommended), spoken words are never written to tinyspeak.log - Recent Log stays in session RAM only.",
                                 &mut self.cfg.settings.log_transcripts_to_disk,
                                 p,
                             ) {
@@ -2146,7 +2146,7 @@ impl TinyVoiceGui {
 
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                     if styled_button(ui, "Clear Logs", p.surface_alt, p.danger, p.border)
-                        .on_hover_text("Clears Recent Voice History and resets tinyvoice.log on disk (asks for confirmation first).")
+                        .on_hover_text("Clears Recent Voice History and resets tinyspeak.log on disk (asks for confirmation first).")
                         .clicked()
                     {
                         self.show_clear_confirm = true;

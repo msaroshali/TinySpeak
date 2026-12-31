@@ -65,7 +65,7 @@ impl StatusOverlay {
 
         let hwnd_clone = Arc::clone(&hwnd_arc);
         thread::Builder::new()
-            .name("TinyVoicePill".into())
+            .name("TinySpeakPill".into())
             .spawn(move || run_pill_thread(hwnd_clone))
             .ok();
 
@@ -132,7 +132,7 @@ impl StatusOverlay {
 fn run_pill_thread(hwnd_slot: Arc<Mutex<isize>>) {
     unsafe {
         let hinst = GetModuleHandleW(std::ptr::null());
-        let cls_name = to_wide("TinyVoicePillClass");
+        let cls_name = to_wide("TinySpeakPillClass");
         let wc = WNDCLASSW {
             style: 0,
             lpfnWndProc: Some(pill_wnd_proc),
@@ -150,7 +150,7 @@ fn run_pill_thread(hwnd_slot: Arc<Mutex<isize>>) {
         let hwnd = CreateWindowExW(
             WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW | WS_EX_TOPMOST | WS_EX_LAYERED,
             cls_name.as_ptr(),
-            to_wide("TinyVoiceStatus").as_ptr(),
+            to_wide("TinySpeakStatus").as_ptr(),
             WS_POPUP,
             0,
             0,
