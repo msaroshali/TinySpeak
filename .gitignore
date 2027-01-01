@@ -4,8 +4,8 @@ Cargo.lock
 _tmp_rust/
 
 # Runtime logs & temp files
-tinyvoice.log
-tinyvoice.log.*
+tinyspeak.log
+tinyspeak.log.*
 *.tmp
 
 # Personal user configs (public templates live in config/*.example.json)
@@ -18,4 +18,4 @@ models/*.tzf
 models/*.tzf.gz
 models/*.onnx
 models/*.onnx.gz
-tinyvoice.exe
+tinyspeak.exe
